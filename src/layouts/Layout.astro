@@ -1,23 +1,105 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '../styles/global.css';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  schema?: object;
+}
+
+const { title, description, canonicalPath = '/', schema } = Astro.props;
+const canonicalURL = new URL(canonicalPath, 'https://buckstreequotes.co.uk');
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en-GB" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta name="robots" content="index, follow" />
+    {schema && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased flex flex-col min-h-screen">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2.5 font-bold text-lg text-slate-900">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-700 text-white text-sm font-extrabold">
+            BT
+          </span>
+          <span>Bucks Tree Quotes</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <a href="/tree-felling-removal" class="hover:text-emerald-700 transition">Tree Removal</a>
+          <a href="/tpo-conservation-area-trees" class="hover:text-emerald-700 transition">TPO & Conservation</a>
+          <a href="/tree-surgery-costs-bucks" class="hover:text-emerald-700 transition">Cost Guide</a>
+          <a href="/beaconsfield" class="hover:text-emerald-700 transition">Beaconsfield</a>
+          <a href="/amersham" class="hover:text-emerald-700 transition">Amersham</a>
+        </nav>
+
+        <a
+          href="#quote-form"
+          class="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 transition"
+        >
+          Get Free Quotes
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2">
+          <p class="font-bold text-white text-lg">Bucks Tree Quotes</p>
+          <p class="mt-3 text-sm text-slate-400 leading-relaxed max-w-md">
+            Independent local quote-matching service connecting Buckinghamshire homeowners with vetted, NPTC-qualified and fully insured tree surgeons.
+          </p>
+          <p class="mt-3 text-sm text-slate-400">
+            Enquiries: <a href="mailto:quotes@buckstreequotes.co.uk" class="text-emerald-400 hover:underline">quotes@buckstreequotes.co.uk</a>
+          </p>
+        </div>
+
+        <div>
+          <p class="font-semibold text-white text-sm uppercase tracking-wider">Services</p>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="/tree-felling-removal" class="hover:text-white transition">Tree Felling & Removal</a></li>
+            <li><a href="/tpo-conservation-area-trees" class="hover:text-white transition">TPO & Conservation Work</a></li>
+            <li><a href="/tree-surgery-costs-bucks" class="hover:text-white transition">2027 Cost Guide</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="font-semibold text-white text-sm uppercase tracking-wider">Areas Covered</p>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="/beaconsfield" class="hover:text-white transition">Beaconsfield (HP9)</a></li>
+            <li><a href="/amersham" class="hover:text-white transition">Amersham (HP6 & HP7)</a></li>
+            <li><a href="#areas" class="hover:text-white transition">Hazlemere, Penn & High Wycombe</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
+          <p>&copy; {year} Bucks Tree Quotes. Independent Buckinghamshire referral service — we do not carry out tree work directly.</p>
+          <p>Serving South Bucks & The Chilterns</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

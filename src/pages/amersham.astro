@@ -1,0 +1,90 @@
+---
+import Layout from '../layouts/Layout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+
+const amershamSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Tree Surgeons in Amersham (HP6 & HP7) — Bucks Tree Quotes',
+  areaServed: [
+    'Amersham',
+    'Old Amersham',
+    'Amersham-on-the-Hill',
+    'Little Chalfont',
+    'Chesham Bois',
+    'Coleshill',
+    'HP6',
+    'HP7',
+  ],
+  serviceType: 'Tree Surgery & Arboriculture',
+  url: 'https://buckstreequotes.co.uk/amersham',
+};
+---
+
+<Layout
+  title="Tree Surgeons in Amersham (HP6 & HP7) | Compare Free Local Quotes"
+  description="Compare free written quotes from vetted, NPTC-qualified tree surgeons in Old Amersham, Amersham-on-the-Hill, Little Chalfont, Chesham Bois & Coleshill."
+  canonicalPath="/amersham"
+  schema={amershamSchema}
+>
+  <section class="bg-emerald-950 text-white py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <p class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Local Coverage: HP6 & HP7</p>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold">Tree Surgeons in Amersham (HP6 & HP7)</h1>
+      <p class="mt-4 text-emerald-100/90 max-w-2xl leading-relaxed">
+        Request free site-visit quotes from trusted local tree surgeons covering Old Amersham, Amersham-on-the-Hill, Chesham Bois, Little Chalfont, and Coleshill.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <div class="lg:col-span-7 space-y-8 text-sm text-slate-700 leading-relaxed">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Arborists Familiar With Amersham's Chiltern Plots</h2>
+        <p class="mt-3">
+          From tight historic cottage gardens along Old Amersham High Street to sloping woodland-edge plots in Chesham Bois, Amersham-on-the-Hill, and Little Chalfont, tree work in HP6 and HP7 often involves restricted side access, mature beech and oak canopies, and strict conservation boundaries.
+        </p>
+        <p class="mt-3">
+          Every local contractor we connect you with is <strong>NPTC/LANTRA qualified</strong>, carries at least <strong>£5m public liability insurance</strong>, and provides clear, itemised quotes covering full chipping and green-waste removal.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Old Amersham & Chesham Bois Conservation Rules</h2>
+        <p class="mt-3">
+          Much of <strong>Old Amersham</strong>, <strong>Chesham Bois</strong>, and <strong>Coleshill</strong> sits within designated Conservation Areas, and many mature trees across Amersham carry individual Tree Preservation Orders. Local tree surgeons can check Buckinghamshire Council records and lodge the required 6-week notice or 8-week TPO application before scheduling work.
+        </p>
+        <a href="/tpo-conservation-area-trees" class="inline-block mt-2 text-emerald-700 font-semibold hover:underline">
+          Learn how Buckinghamshire TPO & Conservation notices work &rarr;
+        </a>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Tree Surgery Services in HP6 & HP7</h2>
+        <ul class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-slate-700">
+          <li class="bg-white border border-slate-200 rounded-lg px-4 py-3">&#10003; Sectional dismantling in tight gardens</li>
+          <li class="bg-white border border-slate-200 rounded-lg px-4 py-3">&#10003; Crown thinning, lifting & light restoration</li>
+          <li class="bg-white border border-slate-200 rounded-lg px-4 py-3">&#10003; Bucks Council TPO & Conservation checks</li>
+          <li class="bg-white border border-slate-200 rounded-lg px-4 py-3">&#10003; Stump grinding & root clearance</li>
+          <li class="bg-white border border-slate-200 rounded-lg px-4 py-3">&#10003; Deadwooding & ash dieback removals</li>
+          <li class="bg-white border border-slate-200 rounded-lg px-4 py-3">&#10003; Storm-damaged & leaning tree callouts</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Surrounding Areas Covered</h2>
+        <p class="mt-2 text-slate-600">
+          Old Amersham &bull; Amersham-on-the-Hill &bull; Chesham Bois &bull; Little Chalfont &bull; Coleshill &bull; Winchmore Hill &bull; Hyde Heath &bull; Chalfont St Giles.
+        </p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 lg:sticky lg:top-24">
+      <QuoteForm
+        defaultArea="HP6"
+        heading="Get Amersham Tree Quotes"
+        subheading="Compare free site-visit quotes from vetted arborists covering HP6 & HP7."
+      />
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,89 @@
+---
+import Layout from '../layouts/Layout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+
+const beaconsfieldSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Tree Surgeons in Beaconsfield (HP9) — Bucks Tree Quotes',
+  areaServed: [
+    'Beaconsfield',
+    'Knotty Green',
+    'Holtspur',
+    'Jordans',
+    'Seer Green',
+    'Penn',
+    'HP9',
+  ],
+  serviceType: 'Tree Surgery & Arboriculture',
+  url: 'https://buckstreequotes.co.uk/beaconsfield',
+};
+---
+
+<Layout
+  title="Tree Surgeons in Beaconsfield (HP9) | Compare Free Local Quotes"
+  description="Compare free written quotes from vetted, NPTC-qualified tree surgeons in Beaconsfield, Knotty Green, Holtspur, Jordans & Seer Green. TPO & Conservation Area work covered."
+  canonicalPath="/beaconsfield"
+  schema={beaconsfieldSchema}
+>
+  <section class="bg-emerald-950 text-white py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <p class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Local Coverage: HP9</p>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold">Tree Surgeons in Beaconsfield (HP9)</h1>
+      <p class="mt-4 text-emerald-100/90 max-w-2xl leading-relaxed">
+        Get free, no-obligation site visits and written quotes from experienced local arborists working daily across Beaconsfield Old Town, New Town, Knotty Green, Holtspur, Jordans, and Seer Green.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <div class="lg:col-span-7 space-y-8 text-sm text-slate-700 leading-relaxed">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Tree Care Tailored to Beaconsfield Properties</h2>
+        <p class="mt-3">
+          Beaconsfield's mature residential roads—particularly around the Golden Triangle, Knotty Green, and Old Town—feature large boundary oaks, beech, cedar, and tall conifer screens that need skilled management rather than heavy-handed lopping.
+        </p>
+        <p class="mt-3">
+          Local crews we match homeowners with carry full <strong>NPTC/LANTRA climbing and rigging qualifications</strong>, <strong>£5m+ public liability insurance</strong>, and work to <strong>BS3998</strong> pruning standards so mature garden trees stay healthy and well-shaped.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Beaconsfield Conservation Areas & TPOs</h2>
+        <p class="mt-3">
+          Properties in <strong>Beaconsfield Old Town</strong>, parts of <strong>Jordans</strong>, and numerous individual plots across <strong>HP9</strong> are subject to Buckinghamshire Council Conservation Area rules or Tree Preservation Orders. Before quoting or cutting, local arborists can check protected status and submit the 6-week notice or 8-week TPO application on your behalf.
+        </p>
+        <a href="/tpo-conservation-area-trees" class="inline-block mt-2 text-emerald-700 font-semibold hover:underline">
+          Read our Buckinghamshire TPO & Conservation Area guide &rarr;
+        </a>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Services Available Across HP9</h2>
+        <ul class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-slate-700">
+          <li class="bg-white border border-slate-200 rounded-lg px-4 py-3">&#10003; Mature tree felling & sectional rigging</li>
+          <li class="bg-white border border-slate-200 rounded-lg px-4 py-3">&#10003; Crown reductions, thinning & lifting</li>
+          <li class="bg-white border border-slate-200 rounded-lg px-4 py-3">&#10003; TPO & Conservation Area applications</li>
+          <li class="bg-white border border-slate-200 rounded-lg px-4 py-3">&#10003; Narrow-access stump grinding</li>
+          <li class="bg-white border border-slate-200 rounded-lg px-4 py-3">&#10003; High conifer & laurel hedge reductions</li>
+          <li class="bg-white border border-slate-200 rounded-lg px-4 py-3">&#10003; Storm damage & emergency callouts</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Nearby Villages Covered</h2>
+        <p class="mt-2 text-slate-600">
+          Beaconsfield Old Town &bull; Beaconsfield New Town &bull; Knotty Green &bull; Holtspur &bull; Jordans &bull; Seer Green &bull; Forty Green &bull; Penn &bull; Wooburn Common.
+        </p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 lg:sticky lg:top-24">
+      <QuoteForm
+        defaultArea="HP9"
+        heading="Get Beaconsfield Tree Quotes"
+        subheading="Compare free site-visit quotes from vetted arborists covering HP9."
+      />
+    </div>
+  </section>
+</Layout>

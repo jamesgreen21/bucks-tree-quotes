@@ -1,0 +1,159 @@
+---
+interface Props {
+  defaultArea?: string;
+  heading?: string;
+  subheading?: string;
+}
+
+const {
+  defaultArea = '',
+  heading = 'Get Free Local Tree Surgery Quotes',
+  subheading = 'Compare up to 3 vetted, NPTC-qualified South Bucks tree surgeons. No obligation.',
+} = Astro.props;
+---
+
+<div id="quote-form" class="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8">
+  <h2 class="text-2xl font-bold text-slate-900">{heading}</h2>
+  <p class="mt-2 text-sm text-slate-600">{subheading}</p>
+
+  <form
+    id="btq-form"
+    action="https://api.web3forms.com/submit"
+    method="POST"
+    class="mt-6 space-y-4"
+  >
+    <!-- Replace with your Web3Forms Access Key -->
+    <input type="hidden" name="access_key" value="9698b44d-4190-4e90-b1aa-8f6f422f628e" />
+    <input type="hidden" name="subject" value="New Lead — Bucks Tree Quotes" />
+    <input type="hidden" name="from_name" value="Bucks Tree Quotes" />
+    <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label for="name" class="block text-sm font-medium text-slate-700">Your Name *</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          required
+          placeholder="e.g. Sarah Jones"
+          class="mt-1 block w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="phone" class="block text-sm font-medium text-slate-700">Phone Number *</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          required
+          placeholder="e.g. 07700 900123"
+          class="mt-1 block w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none"
+        />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label for="postcode" class="block text-sm font-medium text-slate-700">Postcode *</label>
+        <input
+          type="text"
+          id="postcode"
+          name="postcode"
+          required
+          value={defaultArea}
+          placeholder="e.g. HP9 1AA"
+          class="mt-1 block w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-slate-900 uppercase shadow-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="service" class="block text-sm font-medium text-slate-700">Service Needed *</label>
+        <select
+          id="service"
+          name="service"
+          required
+          class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none"
+        >
+          <option value="Tree Removal / Felling">Tree Removal / Felling</option>
+          <option value="Crown Reduction / Pruning">Crown Reduction / Pruning</option>
+          <option value="TPO / Conservation Area Tree Work">TPO / Conservation Area Work</option>
+          <option value="Stump Grinding / Removal">Stump Grinding / Removal</option>
+          <option value="Storm Damage / Urgent Work">Storm Damage / Urgent Work</option>
+          <option value="Hedge Cutting / Garden Clearance">Hedge Cutting / Clearance</option>
+          <option value="Other / Not Sure">Other / Not Sure</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="details" class="block text-sm font-medium text-slate-700">
+        Brief Job Details <span class="text-slate-400 font-normal">(optional)</span>
+      </label>
+      <textarea
+        id="details"
+        name="details"
+        rows="3"
+        placeholder="Rough tree height, access (e.g. side gate), or whether the property is in a conservation area..."
+        class="mt-1 block w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none"
+      ></textarea>
+    </div>
+
+    <p class="text-xs text-slate-500 leading-relaxed">
+      By requesting a quote, you agree to be contacted by vetted, NPTC-qualified local tree surgeons covering your postcode to arrange a free site visit.
+    </p>
+
+    <button
+      type="submit"
+      id="btq-submit"
+      class="w-full rounded-lg bg-emerald-700 px-5 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-emerald-800 transition cursor-pointer"
+    >
+      Request Free Local Quotes &rarr;
+    </button>
+
+    <div id="btq-status" class="hidden rounded-lg p-3.5 text-sm font-medium"></div>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('btq-form') as HTMLFormElement | null;
+  const status = document.getElementById('btq-status');
+  const btn = document.getElementById('btq-submit') as HTMLButtonElement | null;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!status || !btn) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Sending request...';
+    status.className = 'hidden';
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        status.textContent =
+          'Thank you — your quote request has been received. A local tree surgeon covering your area will be in touch shortly.';
+        status.className =
+          'rounded-lg p-3.5 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+        form.reset();
+      } else {
+        throw new Error(data.message || 'Submission failed');
+      }
+    } catch {
+      status.textContent =
+        'Something went wrong sending your request. Please try again or email quotes@buckstreequotes.co.uk.';
+      status.className =
+        'rounded-lg p-3.5 text-sm font-medium bg-red-50 text-red-800 border border-red-200';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Request Free Local Quotes →';
+    }
+  });
+</script>

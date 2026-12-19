@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://buckstreequotes.co.uk/sitemap-index.xml
